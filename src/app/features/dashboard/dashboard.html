@@ -1,0 +1,54 @@
+<div class="dashboard-container">
+    <!-- Statistics Section -->
+    <div class="stats-section">
+        <h2 class="section-title">Dashboard Overview</h2>
+        <div class="dashboard">
+            @for (card of statCards(); track card.title) {
+                <div class="stat-card" [style.--card-color]="card.color"
+                    [class.active]="(card.title === 'Total Employees' && activeChart() === 'employees') || (card.title === 'Leaves Pending' && activeChart() === 'leaves')"
+                    (click)="card.title === 'Total Employees' ? showEmpChart() : (card.title === 'Leaves Pending' ? showLeaveChart() : null)">
+                    <div class="card-header">
+                        <div class="card-icon">{{ card.icon }}</div>
+                        <div class="card-title-wrapper">
+                            <h3 class="card-title">{{ card.title }}</h3>
+                            <p class="card-description">{{ card.description }}</p>
+                        </div>
+                    </div>
+                    <div class="card-value">{{ card.value }}</div>
+                    <div class="card-accent"></div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+        <!-- Employee Chart -->
+        @if (activeChart() === "employees") {
+            <div class="chart-box">
+                <h3>Employee Distribution</h3>
+
+                <div class="donut employee"></div>
+
+                <div class="legend">
+                    <span><i class="it"></i>IT (60%)</span>
+                    <span><i class="hr"></i>HR (25%)</span>
+                    <span><i class="sales"></i>Sales (15%)</span>
+                </div>
+            </div>
+        }
+        <!-- Leave Donut -->
+        @if(activeChart() === "leaves"){
+            <div class="chart-box">
+                <h3>Leaves Status</h3>
+
+                <div class="donut leave"></div>
+
+                <div class="legend">
+                    <span><i class="approved"></i>Approved (40%)</span>
+                    <span><i class="pending"></i>Pending (60%)</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>

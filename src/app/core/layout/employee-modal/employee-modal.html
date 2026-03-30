@@ -1,0 +1,96 @@
+<div class="modal-overlay" *ngIf="showModal()" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h2>{{ isEditMode() ? 'Edit Employee' : 'Add New Employee' }}</h2>
+            <button class="close-btn" (click)="closeModal()">×</button>
+        </div>
+
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input 
+                    id="name"
+                    type="text" 
+                    formControlName="name"
+                    placeholder="Enter employee name"
+                    [class.error]="isFieldInvalid('name')"
+                    class="form-control"
+                />
+                @if (isFieldInvalid('name')) {
+                    <span class="error-message">{{ getInputError('name') }}</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input 
+                    id="email"
+                    type="email" 
+                    formControlName="email"
+                    placeholder="Enter email address"
+                    [class.error]="isFieldInvalid('email')"
+                    class="form-control"
+                />
+                @if (isFieldInvalid('email')) {
+                    <span class="error-message">{{ getInputError('email') }}</span>
+                }
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="role">Role *</label>
+                    <select 
+                        id="role"
+                        formControlName="role"
+                        [class.error]="isFieldInvalid('role')"
+                        class="form-control"
+                    >
+                        <option value="">Select role</option>
+                        @for (role of roles; track role) {
+                            <option [value]="role">{{ role }}</option>
+                        }
+                    </select>
+                    @if (isFieldInvalid('role')) {
+                        <span class="error-message">{{ getInputError('role') }}</span>
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select 
+                        id="department"
+                        formControlName="department"
+                        [class.error]="isFieldInvalid('department')"
+                        class="form-control"
+                    >
+                        <option value="">Select department</option>
+                        @for (dept of departments; track dept) {
+                            <option [value]="dept">{{ dept }}</option>
+                        }
+                    </select>
+                    @if (isFieldInvalid('department')) {
+                        <span class="error-message">{{ getInputError('department') }}</span>
+                    }
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button 
+                    type="submit" 
+                    class="btn btn-primary"
+                    [disabled]="employeeForm.invalid || isSubmitting()"
+                >
+                    {{ isSubmitting() ? 'Saving...' : (isEditMode() ? 'Update Employee' : 'Add Employee') }}
+                </button>
+                <button 
+                    type="button" 
+                    class="btn btn-secondary"
+                    (click)="closeModal()"
+                    [disabled]="isSubmitting()"
+                >
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

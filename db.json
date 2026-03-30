@@ -1,0 +1,94 @@
+{
+  "employees": [
+    {
+      "id": "faf4",
+      "name": "Nitin Singh",
+      "email": "nitin@gmail.com",
+      "role": "QA",
+      "department": "CSE"
+    },
+    {
+      "name": "Rohit Kumar",
+      "email": "rohit1@gmail.com",
+      "role": "Tester",
+      "department": "CSE",
+      "id": "512f"
+    },
+    {
+      "name": "eqwars",
+      "email": "sanjanareddy8885@gmail.com",
+      "role": "ret",
+      "department": "wetr",
+      "id": "JgzXGRX4_Po"
+    }
+  ],
+  "Leaves": [
+    {
+      "id": "1",
+      "employee": "Mohit Kumar",
+      "reason": "Medical",
+      "status": "Approved",
+      "startDate": "2024-04-01",
+      "endDate": "2024-04-05"
+    },
+    {
+      "id": "2",
+      "employee": "Nitin Singh",
+      "reason": "Personal",
+      "status": "Approved",
+      "startDate": "2024-04-10",
+      "endDate": "2024-04-12"
+    },
+    {
+      "id": "3",
+      "employee": "Rohit Kumar",
+      "reason": "Vacation",
+      "status": "Approved",
+      "startDate": "2024-04-15",
+      "endDate": "2024-04-22"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Nitin Singh",
+      "email": "nitin@gmail.com",
+      "password": "password123",
+      "role": "Manager",
+      "department": "CSE"
+    },
+    {
+      "id": "2",
+      "name": "Rohit Kumar",
+      "email": "rohit@gmail.com",
+      "password": "password123",
+      "role": "Employee",
+      "department": "CSE"
+    },
+    {
+      "id": "3",
+      "name": "Mohit Kumar",
+      "email": "mohit@gmail.com",
+      "password": "password123",
+      "role": "Employee",
+      "department": "HR"
+    },
+    {
+      "id": "4",
+      "name": "Admin User",
+      "email": "admin@gmail.com",
+      "password": "admin123",
+      "role": "Admin",
+      "department": "Operations"
+    },
+    {
+      "id": "JzVNAerrPV0",
+      "email": "sanjanareddy8885@gmail.com",
+      "password": "password 123",
+      "name": "Sanjana",
+      "role": "Manager",
+      "department": "Finance"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,25 @@
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+    
+    .content {
+        margin-left: 0;
+        width: 100%;
+    }
+}

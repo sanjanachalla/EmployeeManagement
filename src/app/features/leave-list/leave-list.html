@@ -1,0 +1,35 @@
+<h2>Leaves Requests</h2>
+
+<table>
+    <tr>
+        <th>Employee</th>
+        <th>Reason</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @for (leave of leaves(); track leave.id) {
+        <tr>
+            <td>{{leave.employee}}</td>
+            <td>{{leave.reason}}</td>
+            <td>{{leave.startDate | date: 'MMM dd, yyyy'}}</td>
+            <td>{{leave.endDate | date: 'MMM dd, yyyy'}}</td>
+            <td>
+                <span class="status" 
+                [class.pending]="leave.status === 'Pending'"
+                [class.approved]="leave.status === 'Approved'"
+                [class.rejected]="leave.status === 'Rejected'">
+                    {{leave.status}}
+                </span>
+            </td>
+            <td>
+                @if (leave.status === 'Pending') {
+                    <button (click)="approveLeave(leave)">Approve</button>
+                    <button class="reject" (click)="rejectLeave(leave)">Reject</button>
+                }
+            </td>
+        </tr>
+    }
+</table>

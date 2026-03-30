@@ -1,0 +1,27 @@
+<div class="sidebar">
+    <h2>Get Approved</h2>
+
+    <div class="nav-links">
+        <a routerLink="/">Dashboard</a>
+        <a routerLink="/employees">Employees</a>
+        <a routerLink="/leaves">Leaves</a>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+        @if (authService.isAuthenticated()) {
+            <div class="profile-card">
+                <div class="profile-avatar">{{getUserInitials()}}</div>
+                <div class="profile-info">
+                    <p class="profile-name">{{authService.currentUser()?.name}}</p>
+                    <p class="profile-role">{{authService.currentUser()?.role}}</p>
+                </div>
+                <button class="logout-btn" (click)="logout()">Logout</button>
+            </div>
+        } @else {
+            <button class="login-btn" (click)="openLoginModal()">Login / Sign In</button>
+        }
+    </div>
+</div>
+
+<app-login-modal #loginModal></app-login-modal>

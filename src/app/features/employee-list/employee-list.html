@@ -1,0 +1,102 @@
+<h2>Employee Management</h2>
+
+<!-- Search and Filter Bar -->
+<div class="filter-section">
+    <div class="search-box">
+        <input 
+            type="text" 
+            placeholder="🔍 Search by name or email..."
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange()"
+            class="search-input"
+        />
+    </div>
+
+    <div class="filters">
+        <select 
+            [(ngModel)]="selectedDepartment"
+            (ngModelChange)="onFilterChange()"
+            class="filter-select"
+        >
+            <option value="">All Departments</option>
+            @for (dept of departments(); track dept) {
+                <option [value]="dept">{{ dept }}</option>
+            }
+        </select>
+
+        <select 
+            [(ngModel)]="selectedRole"
+            (ngModelChange)="onFilterChange()"
+            class="filter-select"
+        >
+            <option value="">All Roles</option>
+            @for (role of roles(); track role) {
+                <option [value]="role">{{ role }}</option>
+            }
+        </select>
+
+        <button class="btn-sort" (click)="toggleSort()" title="Sort alphabetically">
+            {{ sortOrder() === 'asc' ? '↑ A-Z' : '↓ Z-A' }}
+        </button>
+
+        <button class="btn-reset" (click)="resetFilters()">Reset Filters</button>
+    </div>
+
+    <button class="btn-add" (click)="openAddEmployeeModal()">+ Add Employee</button>
+</div>
+
+<!-- Results Count -->
+<div class="results-info">
+    Showing <strong>{{ resultsCount }}</strong> of <strong>{{ totalCount }}</strong> employees
+</div>
+
+<!-- Loading State -->
+@if (isLoading()) {
+    <div class="loading">Loading employees...</div>
+}
+
+<!-- Results Table -->
+@if (!isLoading()) {
+    @if (filteredEmployees().length > 0) {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Department</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (emp of filteredEmployees(); track emp.id) {
+                        <tr>
+                            <td data-label="Name">{{ emp.name }}</td>
+                            <td data-label="Email">{{ emp.email }}</td>
+                            <td data-label="Role">{{ emp.role }}</td>
+                            <td data-label="Department">{{ emp.department }}</td>
+                            <td data-label="Actions" class="actions-cell">
+                                <button class="btn-edit" (click)="editEmployee(emp)" title="Edit">✏️ Edit</button>
+                                <button class="btn-delete" (click)="deleteEmployee(emp)" title="Delete">🗑️ Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    } @else {
+        <div class="empty-state">
+            <div class="empty-icon">😢</div>
+            <h3>No Employees Found</h3>
+            <p>Try adjusting your search or filter criteria.</p>
+            <button class="btn-add" (click)="resetFilters()">Clear Filters</button>
+        </div>
+    }
+}
+
+<!-- Employee Modal -->
+<app-employee-modal></app-employee-modal>
+
+<!-- Toast Notifications -->
+<app-toast></app-toast>
